@@ -496,7 +496,8 @@ void fcitx::KeymanEngine::keyEvent(const fcitx::InputMethodEntry &entry,
   if (numOfDelete > 0) {
     if (numOfDelete == 1 && keyEvent.key().check(FcitxKey_BackSpace)) {
       emit_keystroke = true;
-    } else if (ic->capabilityFlags().test(CapabilityFlag::SurroundingText)) {
+    } else if (ic->capabilityFlags().test(CapabilityFlag::SurroundingText) &&
+               ic->surroundingText().isValid()) {
       ic->deleteSurroundingText(-numOfDelete, numOfDelete);
       FCITX_KEYMAN_DEBUG() << "deleting surrounding text " << numOfDelete
                            << " char(s)";
